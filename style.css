@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --ink:#16241F;
+  --paper:#F7F5F0;
+  --paper-2:#EFEBE0;
+  --forest:#0F4C3A;
+  --forest-2:#0B3A2C;
+  --gold:#C08A2E;
+  --income:#2F6F4E;
+  --expense:#B3432B;
+  --line:#DCD6C6;
+}
+
+*{box-sizing:border-box}
+html,body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif;}
+.font-display{font-family:'Fraunces',serif;}
+.font-mono{font-family:'IBM Plex Mono',monospace;}
+
+/* Ledger stamp - the signature visual motif, reused on login, sidebar brand, and report validation seal */
+.ledger-stamp{
+  position:relative;
+  width:56px;height:56px;border-radius:50%;
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);
+  font-family:'Fraunces',serif; font-weight:600; font-size:11px;
+  letter-spacing:.05em;
+}
+.ledger-stamp::before{
+  content:"";
+  position:absolute; inset:5px;
+  border:1px dashed var(--gold);
+  border-radius:50%;
+}
+
+.sidebar-link{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.65rem .9rem;border-radius:.5rem;
+  color:#D8E4DC; font-weight:500; font-size:.9rem;
+  border-left:3px solid transparent;
+  transition:background .15s ease;
+}
+.sidebar-link:hover{ background:rgba(255,255,255,.06); }
+.sidebar-link.active{
+  background:rgba(192,138,46,.15);
+  border-left-color:var(--gold);
+  color:#fff;
+}
+
+.kpi-card{
+  background:#fff; border:1px solid var(--line); border-radius:.9rem;
+  padding:1.1rem 1.2rem;
+}
+.kpi-value{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-variant-numeric:tabular-nums; }
+
+.badge-in{ color:var(--income); background:rgba(47,111,78,.1); }
+.badge-out{ color:var(--expense); background:rgba(179,67,43,.1); }
+
+table.data-table th{
+  font-size:.72rem; text-transform:uppercase; letter-spacing:.04em;
+  color:#6b7368; font-weight:600; text-align:left; padding:.55rem .75rem;
+  border-bottom:1px solid var(--line);
+}
+table.data-table td{
+  padding:.55rem .75rem; border-bottom:1px solid var(--line); font-size:.875rem;
+}
+table.data-table tbody tr:hover{ background:#FBFAF6; }
+
+/* Printable laporan */
+@media print{
+  body *{ visibility:hidden; }
+  #laporan-print, #laporan-print *{ visibility:visible; }
+  #laporan-print{ position:absolute; left:0; top:0; width:100%; }
+  .no-print{ display:none !important; }
+}
